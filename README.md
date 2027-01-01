@@ -7,6 +7,10 @@
 
 > **English:** In a test on 2027-01-01, an iPhone 4S (32 GB) was successfully downgraded from iOS 9.3.6 to iOS 6.1.3 using Carbon, iocaste untether and Legacy iOS Kit in an Ubuntu 22.04 VM on Windows 10. This is a Chinese-language guide.
 
+> 作者：**clevsr_锶** · 协作整理：**DeepSeek Harness（AI 助手）**
+>
+> 刷机成功后的应用、主题、插件与资源汇总见进阶篇：[APPS-THEMES-RESOURCES.md](APPS-THEMES-RESOURCES.md)（哔哩经典 / Yoko 浏览器 / KumoneIOS6 网易云 / 狂野飙车8 / WinterBoard / 东方主题 / 源与直链）
+
 > 测试日期：2027-01-01 · 设备：iPhone 4S 32GB（日版 au，无 SIM 卡）· 原系统：iOS 9.3.6 (13G37) → 结果：**iOS 6.1.3 (10B329)**  
 > 主机环境：Windows 10 LTSC 1809 + VirtualBox 7.0.26 + Ubuntu 22.04 虚拟机 · Legacy iOS Kit v26.12.32
 
@@ -37,6 +41,7 @@
 - [8. 2027 年踩坑清单](#pitfalls)
 - [9. 参考链接](#links)
 - [10. 免责声明](#disclaimer)
+- [进阶篇：降级之后的应用、主题与资源（单独文档）](APPS-THEMES-RESOURCES.md)
 - [License](#license)
 
 ---
@@ -303,7 +308,7 @@ saved/firmware/iPhone4,1/13G37/index.html
 2. `Start Restore`
 3. 选项：
    - **Jailbreak Option：Y**（启用越狱，自定义固件会带 Cydia/Melder、OpenSSH 等）
-   - **Hacktivate Option：Y**（本次设备无 SIM 卡；IMEI 以 9900 开头，工具会提示激活问题。若你有可用 SIM 并需要蜂窝服务，请按自己的情况选择）
+   - **Hacktivate Option：Y**（本次设备无 SIM 卡，工具会提示激活问题。若你有可用 SIM 并需要蜂窝服务，请按自己的情况选择）
    - **Memory Option：N**（虚拟机只有 2GB 内存，工具建议内存不足 8GB 时关闭）
    - **Stashing：N**（默认关闭；官方也不推荐）
 4. 保存 6.1.3 OTA blobs：工具输出 `iOS 6.1.3 for device iPhone4,1 IS being signed!` 并生成 `.shsh2`。
@@ -344,11 +349,13 @@ EXIT=0
 
 - 设置 → 通用 → 关于本机：**版本 6.1.3（10B329）**
 - 手机能够进入桌面并连接 Wi‑Fi
+- 桌面上的 **Cydia 可以正常进入**（越狱环境可用；2027-01-01 由机主确认）
 
 刷机后注意：
 
 - **不要在手机上点系统更新**，保持 iOS 6.1.3。
 - 本次基带也一并更新；日版 au 机型的**网络锁不会因为刷机解除**。由于无 SIM 卡且用了 Hacktivate，本次**只验证了 Wi‑Fi 可用，未验证电话/蜂窝网络**。
+- **越狱后 OpenSSH 默认监听 22 端口、root 密码是 `alpine`**。本次在装完所需内容后已关闭 SSH（把 sshd 的 LaunchDaemon plist 移出 `/Library/LaunchDaemons/` 并重启），并在进阶篇 [APPS-THEMES-RESOURCES.md](APPS-THEMES-RESOURCES.md) 记录了关闭方式与重新开启的开关（往 `/var/mobile/Media/` 放空文件 `ENABLE_SSH` / `DISABLE_SSH`，由看门狗 `com.clevsr.sshswitch` 处理）。
 - 恢复后如果虚拟机内的 `libimobiledevice` 提示配对记录过期/无法配对，这只是本次 Linux 端配对问题，不影响手机正常使用；重新插拔或在正常桌面系统（如 Finder/iTunes）里重新配对即可。
 - iOS 6 已非常老旧，现代 App 基本无法使用，且没有安全更新，建议把这台机器当作离线 Retro 设备/播放器/相机使用。
 
@@ -447,4 +454,4 @@ EXIT=0
 
 ## License
 
-[MIT](LICENSE) © 2027 iPhone 4S Downgrade Guide contributors
+[MIT](LICENSE) © 2027 clevsr_锶 and contributors（协作整理：DeepSeek Harness）
